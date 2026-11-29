@@ -1,3 +1,5 @@
+//1.Accept N numbers from user and return the largest number.
+
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -5,11 +7,11 @@ int Maximum(int Arr[], int iLength)
 {
     int iCnt = 0, iMax = 0;
 
-    for(iCnt = 0, iMax = Arr[iCnt]; iCnt < iLength; iCnt++)
+    for(iCnt = 0, iMax = Arr[0]; iCnt < iLength; iCnt++)
     {
-        if(iMax < Arr[iCnt])
+        if(Arr[iCnt] > iMax)
         {
-            iMax = Arr[iCnt]; 
+            iMax = Arr[iCnt];
         }
     }
 
@@ -18,35 +20,33 @@ int Maximum(int Arr[], int iLength)
 
 int main()
 {
-    int iSize = 0, iRet = 0, iCnt = 0, iValue = 0;
+    int iSize = 0, iCnt = 0, iRet = 0;
     int *p = NULL;
 
-    printf("Enter number of elements: \n");
+    printf("Enter number of elements\n");
     scanf("%d", &iSize);
-    
-     p = (int *)malloc(iSize * (sizeof(int)));
 
-     if(p == NULL)
-     {
+    p = (int *)malloc(iSize * (sizeof(int)));
+
+    if(p == NULL)
+    {
         printf("Unable to allocate memory\n");
         return -1;
-     }
+    }
 
-     printf("Enter %d elements ", iSize);
+    printf("Enter %d elements ", iSize);
 
-
-     for(iCnt = 0; iCnt < iSize; iCnt++)
-     {
-        printf("Enter element %d\n", iCnt+1);
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter element: %d\n", iCnt+1);
         scanf("%d", &p[iCnt]);
-     }
+    }
 
-     iRet = Maximum(p, iSize);
+    iRet = Maximum(p,iSize);
 
+    printf("Largest Number is %d\n ", iRet);
 
-     printf("Largest Number is %d\n", iRet);
+    free(p);
 
-     free(p);
-
-     return EXIT_SUCCESS;
+    return EXIT_SUCCESS;
 }
