@@ -21,11 +21,12 @@ void DisplayR()
     static int iCnt = 1;
     static char ch = 'A';
 
-    while(iCnt <= 6)
+    if(iCnt <= 6)
     {
         printf("%c\t", ch);
         iCnt++;
         ch++;
+        DisplayR();
     }
 }
 
