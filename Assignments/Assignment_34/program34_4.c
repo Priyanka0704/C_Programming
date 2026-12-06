@@ -18,7 +18,7 @@ int FactR(int iNo)
 {
     static int iCnt = 1, iFact = 1;
 
-    while(iCnt <= iNo)
+    if(iCnt <= iNo)
     {
         iFact = iFact * iCnt;
         iCnt++;
