@@ -13,7 +13,7 @@ void Pattern(int iRow, int iCol)
         {
             while(iCount <= 10)
             {
-                if(i % 2 == 1)
+                if(i % 2 == 0)
                 {
                     if(iCount % 2 == 0)
                     {
