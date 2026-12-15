@@ -5,11 +5,11 @@ void Pattern(int iRow, int iCol)
 {
     int i = 0, j = 0, iCount = 0;
 
-    for(i = 0; i <= iRow; i++)
+    for(i = 1; i <= iRow; i++)
     {
-        for(j = 0; j <= iCol; j++)
+        for(j = 1; j <= iCol; j++)
         {
-            if( i == 0 || i == iRow || j == 0 || j == iCol)
+            if( i == 1 || i == iRow || j == 1 || j == iCol)
             {
                 printf("*\t");
             }
